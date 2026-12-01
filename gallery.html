@@ -163,6 +163,26 @@
                 letter-spacing: 0.5px;
             }
 
+            /* ── Video card ── */
+            .gallery-card.video-card::after {
+                content: '\f04b';
+            }
+
+            .gallery-card .play-badge {
+                position: absolute;
+                top: 50%; left: 50%;
+                transform: translate(-50%, -50%);
+                width: 56px; height: 56px;
+                border-radius: 50%;
+                background: rgba(135, 6, 7, 0.88);
+                color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 3;
+                pointer-events: none;
+            }
+
         </style>
     </head>
 
@@ -219,13 +239,18 @@
                     <h2 class="gallery-heading">Our Photo Gallery</h2>
                     <p class="gallery-subtext">A glimpse into ARCO's work, communities, and impact across Bangladesh.</p>
                     <div class="gallery-count-badge">
-                        <i class="fas fa-images"></i> 30 Photos
+                        <i class="fas fa-images"></i> 35 Photos &amp; 1 Video
                     </div>
                 </div>
 
                 <!-- Grid -->
                 <div class="gallery-grid">
 
+                    <!-- Video card: set data-video to your MP4 path and the img to a thumbnail -->
+                    <a href="https://youtu.be/4g_XAkuxRs8" class="gallery-card video-card" data-bs-toggle="modal" data-bs-target="#videoModal" data-video="https://youtu.be/4g_XAkuxRs8">
+                        <img src="gallery32.jpeg" alt="ARCO field work video">
+                        <span class="play-badge"><i class="fas fa-play"></i></span>
+                    </a>
                     <a href="gallery1.png" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
                         <img src="gallery1.png" alt="Gallery Image 1">
                     </a>
@@ -295,33 +320,41 @@
                     <a href="gallery23.jpeg" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
                         <img src="gallery23.jpeg" alt="Gallery Image 23">
                     </a>
-                    </a>
                     <a href="gallery24.jpeg" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
-                        <img src="gallery24.jpeg" alt="Gallery Image 23">
-                    </a>
+                        <img src="gallery24.jpeg" alt="Gallery Image 24">
                     </a>
                     <a href="gallery25.jpeg" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
-                        <img src="gallery25.jpeg" alt="Gallery Image 23">
-                    </a>
+                        <img src="gallery25.jpeg" alt="Gallery Image 25">
                     </a>
                     <a href="gallery26.jpeg" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
-                        <img src="gallery26.jpeg" alt="Gallery Image 23">
-                    </a>
+                        <img src="gallery26.jpeg" alt="Gallery Image 26">
                     </a>
                     <a href="gallery27.jpeg" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
-                        <img src="gallery27.jpeg" alt="Gallery Image 23">
-                    </a>
+                        <img src="gallery27.jpeg" alt="Gallery Image 27">
                     </a>
                     <a href="gallery28.jpeg" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
-                        <img src="gallery28.jpeg" alt="Gallery Image 23">
-                    </a>
+                        <img src="gallery28.jpeg" alt="Gallery Image 28">
                     </a>
                     <a href="gallery29.jpeg" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
-                        <img src="gallery29.jpeg" alt="Gallery Image 23">
-                    </a>
+                        <img src="gallery29.jpeg" alt="Gallery Image 29">
                     </a>
                     <a href="gallery30.jpeg" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
-                        <img src="gallery30.jpeg" alt="Gallery Image 23">
+                        <img src="gallery30.jpeg" alt="Gallery Image 30">
+                    </a>
+                    <a href="gallery31.jpeg" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
+                        <img src="gallery31.jpeg" alt="Gallery Image 31">
+                    </a>
+                    <a href="gallery32.jpeg" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
+                        <img src="gallery32.jpeg" alt="Gallery Image 32">
+                    </a>
+                    <a href="gallery33.jpeg" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
+                        <img src="gallery33.jpeg" alt="Gallery Image 33">
+                    </a>
+                    <a href="gallery34.jpeg" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
+                        <img src="gallery34.jpeg" alt="Gallery Image 34">
+                    </a>
+                    <a href="gallery35.jpeg" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
+                        <img src="gallery35.jpeg" alt="Gallery Image 35">
                     </a>
 
                 </div>
@@ -331,6 +364,17 @@
 
         <!-- Back to Top -->
         <a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+        <!-- Video Modal -->
+        <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content bg-dark">
+                    <div class="modal-body p-0">
+                        <video id="galleryVideo" class="w-100" controls playsinline></video>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- JavaScript Libraries -->
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
@@ -343,6 +387,22 @@
 
         <!-- Template Javascript -->
         <script src="js/main.js"></script>
+
+        <!-- Gallery video player -->
+        <script>
+            const modalEl = document.getElementById('videoModal');
+            const player  = document.getElementById('galleryVideo');
+
+            modalEl.addEventListener('show.bs.modal', e => {
+                player.src = e.relatedTarget.dataset.video;
+                player.play();
+            });
+            modalEl.addEventListener('hidden.bs.modal', () => {
+                player.pause();
+                player.removeAttribute('src');
+                player.load();
+            });
+        </script>
 
     </body>
 
