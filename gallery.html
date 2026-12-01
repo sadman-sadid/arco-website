@@ -246,9 +246,9 @@
                 <!-- Grid -->
                 <div class="gallery-grid">
 
-                    <!-- Video card: set data-video to your MP4 path and the img to a thumbnail -->
-                    <a href="https://youtu.be/4g_XAkuxRs8" class="gallery-card video-card" data-bs-toggle="modal" data-bs-target="#videoModal" data-video="https://youtu.be/4g_XAkuxRs8">
-                        <img src="gallery32.jpeg" alt="ARCO field work video">
+                    <!-- YouTube video card: data-video is the embed URL; thumbnail comes from YouTube -->
+                    <a href="#" class="gallery-card video-card" data-bs-toggle="modal" data-bs-target="#videoModal" data-video="https://www.youtube.com/embed/4g_XAkuxRs8">
+                        <img src="gallery32.jpeg" alt="ARCO video">
                         <span class="play-badge"><i class="fas fa-play"></i></span>
                     </a>
                     <a href="gallery1.png" data-lightbox="arco-gallery" data-title="ARCO Field Work" class="gallery-card">
@@ -370,7 +370,10 @@
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content bg-dark">
                     <div class="modal-body p-0">
-                        <video id="galleryVideo" class="w-100" controls playsinline></video>
+                        <div class="ratio ratio-16x9">
+                            <iframe id="galleryVideo" src="" title="YouTube video player"
+                                    allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -394,13 +397,10 @@
             const player  = document.getElementById('galleryVideo');
 
             modalEl.addEventListener('show.bs.modal', e => {
-                player.src = e.relatedTarget.dataset.video;
-                player.play();
+                player.src = e.relatedTarget.dataset.video + '?autoplay=1&rel=0';
             });
             modalEl.addEventListener('hidden.bs.modal', () => {
-                player.pause();
-                player.removeAttribute('src');
-                player.load();
+                player.src = '';   // stops playback when the modal closes
             });
         </script>
 
